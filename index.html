@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>탈춤 (TALCHUM) — 한국 전통 탈 액션 로그라이크 | 공감</title>
+<meta name="description" content="탈을 바꿔 쓸 때마다 싸움새가 바뀌는 한국 전통 탈 2D 액션 로그라이크 「탈춤(TALCHUM)」 공식 소개 및 프레스킷.">
+<meta property="og:title" content="탈춤 (TALCHUM) — Korean Mask-Dance 2D Action Roguelite">
+<meta property="og:description" content="19종 한국 전통 탈과 수십 가지 봇짐 조합. 한 사람과 AI 직원들이 함께 만드는 인디 액션 게임.">
+<meta property="og:image" content="https://midkch.github.io/talchum/press/talchum_keyart_ko.jpg">
+<style>
+  :root {
+    --bg: #101114;
+    --surface: #1B1D22;
+    --line: #363A43;
+    --text: #F2F3F5;
+    --muted: #A9AEB8;
+    --primary: #5AAFFF;
+    --primary-fill: #3549FF;
+    --primary-soft: #16294A;
+    --gold: #FFE842;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(16, 17, 20, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-size: 15px;
+  }
+  .brand img { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+  .nav-links { display: flex; align-items: center; gap: 14px; font-size: 13.5px; }
+  .nav-links a { color: var(--text); font-weight: 600; }
+  .lang-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lang-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(16,17,20,0.45) 0%, rgba(16,17,20,0.96) 100%),
+                url('assets/hero_bg.jpg') center/cover no-repeat;
+  }
+  .hero-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 56px 16px 48px;
+    text-align: center;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid rgba(90, 175, 255, 0.35);
+    margin-bottom: 16px;
+  }
+  .hero-logo {
+    display: block;
+    margin: 0 auto 18px;
+    max-width: min(360px, 78vw);
+    height: auto;
+    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.7));
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 4vw, 34px);
+    line-height: 1.3;
+    color: #FFFFFF;
+  }
+  .hero p {
+    margin: 0 auto 24px;
+    max-width: 680px;
+    font-size: 15px;
+    color: #DEE1E6;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    transition: transform 0.12s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--primary-fill); color: #FFFFFF; }
+  .btn-ghost { background: var(--surface); color: #FFFFFF; border: 1px solid var(--line); }
+  .section {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 36px 16px;
+  }
+  .sec-title {
+    margin: 0 0 6px;
+    font-size: 21px;
+    color: #FFFFFF;
+  }
+  .sec-sub {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .gif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #0D0E12;
+  }
+  .card-body { padding: 14px 15px; }
+  .card-body h3 { margin: 0 0 6px; font-size: 15.5px; color: #FFFFFF; }
+  .card-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .feat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .feat .num { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+  .feat h3 { margin: 0 0 6px; font-size: 15.5px; color: #FFFFFF; }
+  .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .devlog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .devlog-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .devlog-card h3 { margin: 0; font-size: 15px; color: #FFFFFF; }
+  .devlog-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .press-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 16px;
+  }
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .fact {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .fact .k { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .fact .v { font-size: 12.5px; color: #FFFFFF; font-weight: 600; margin-top: 2px; overflow-wrap: anywhere; }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .shot-grid a img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .dl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .dl-chip {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid rgba(90, 175, 255, 0.3);
+  }
+  .notice {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #141925;
+    border-left: 4px solid var(--primary);
+    font-size: 13px;
+    color: #DEE1E6;
+  }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 16px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  [data-lang="en"] { display: none; }
+  body.en [data-lang="ko"] { display: none; }
+  body.en [data-lang="en"] { display: initial; }
+  body.en .block-ko { display: none; }
+  body.en .block-en { display: block; }
+  .block-en { display: none; }
+  @media (max-width: 600px) {
+    .nav-links a.hide-sm { display: none; }
+    .hero-inner { padding: 38px 14px 36px; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="assets/gonggam_logo.png" alt="공감 로고">
+      <span><span data-lang="ko">탈춤 · 공감</span><span data-lang="en">TALCHUM · Gonggam</span></span>
+    </div>
+    <div class="nav-links">
+      <a class="hide-sm" href="#combat"><span data-lang="ko">전투 영상</span><span data-lang="en">Gameplay</span></a>
+      <a class="hide-sm" href="#devlog"><span data-lang="ko">개발일지</span><span data-lang="en">Devlog</span></a>
+      <a href="#presskit"><span data-lang="ko">프레스킷</span><span data-lang="en">Press Kit</span></a>
+      <button id="langToggle" class="lang-btn" type="button">English</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="pill">
+      <span data-lang="ko">한국 전통 탈 2D 액션 로그라이크 · 스팀 PC / 안드로이드 준비 중</span>
+      <span data-lang="en">Korean Mask-Dance 2D Action Roguelite · Coming to Steam PC &amp; Android</span>
+    </div>
+    <img id="logoKo" class="hero-logo block-ko" src="press/talchum_logo_ko.png" alt="탈춤 공식 로고">
+    <img id="logoEn" class="hero-logo block-en" src="press/talchum_logo_en.png" alt="TALCHUM Official Logo">
+    <h1>
+      <span data-lang="ko">탈을 바꿔 쓸 때마다 싸움새가 바뀌는 액션 게임</span>
+      <span data-lang="en">Swap Traditional Masks. Transform Your Combat Style.</span>
+    </h1>
+    <p>
+      <span data-lang="ko">19종의 한국 전통 탈과 수십 가지 봇짐·풍물 악기를 조합해 다섯 마당을 돌파합니다. 한 사람과 AI 직원들이 매일 깎아 만드는 개발 과정을 투명하게 공개하고 있습니다.</span>
+      <span data-lang="en">Combine 19 traditional Korean masks, dozens of travel-bundle relics, and folk percussion instruments across five folklore stages. Built openly by one solo developer working alongside AI agents.</span>
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.youtube.com/@gonggamgames?sub_confirmation=1" target="_blank" rel="noopener">
+        <span data-lang="ko">유튜브 「공감」 구독 · 체험판 알림 받기</span>
+        <span data-lang="en">Subscribe on YouTube · Get Demo Alerts</span>
+      </a>
+      <a class="btn btn-ghost" href="#presskit">
+        <span data-lang="ko">기자·크리에이터 프레스킷 보기</span>
+        <span data-lang="en">View Press Kit &amp; Media Assets</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="combat" class="section">
+    <h2 class="sec-title"><span data-lang="ko">실제 게임 플레이</span><span data-lang="en">Real In-Game Footage</span></h2>
+    <p class="sec-sub">
+      <span data-lang="ko">연출용 시네마틱이 아닌, 현재 개발 판(63일째)에서 그대로 녹화한 전투 화면입니다.</span>
+      <span data-lang="en">Captured directly from the live Godot build (Day 63) — zero pre-rendered trailers.</span>
+    </p>
+    <div class="gif-grid">
+      <div class="card">
+        <img src="assets/gif_combat_wind.gif" alt="2마당 부처골 바람 조합 전투">
+        <div class="card-body">
+          <h3><span data-lang="ko">2마당 부처골 · 포수 &amp; 말뚝이 바람 조합</span><span data-lang="en">Stage 2 · Hunter &amp; Malttugi Wind Build</span></h3>
+          <p><span data-lang="ko">원거리 사격과 기동 타격을 오가며 바람 봇짐 연쇄를 터뜨리는 전투.</span><span data-lang="en">Fast ranged bursts and agile wind-relic chains across ruined temple platforms.</span></p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/gif_combat_light.gif" alt="3마당 기와골 달밤 빛과 먹 조합 전투">
+        <div class="card-body">
+          <h3><span data-lang="ko">3마당 기와골 달밤 · 홍동지 &amp; 방상시 빛·먹 조합</span><span data-lang="en">Stage 3 · Moonlit Rooftop Light &amp; Ink Combo</span></h3>
+          <p><span data-lang="ko">묵직한 힘 갈래 탈과 빛·먹 봇짐이 맞물려 화면을 가르는 순간 폭딜.</span><span data-lang="en">Heavy power masks triggering radiant beams and ink shockwaves on swap.</span></p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/gif_day1_to_63.gif" alt="10월 11일 첫 화면에서 57일 뒤 탈춤 변화">
+        <div class="card-body">
+          <h3><span data-lang="ko">10월 11일 파란 네모 → 57일 뒤 지금</span><span data-lang="en">Oct 11 Blue Boxes → 57 Days Later</span></h3>
+          <p><span data-lang="ko">10월 11일 임시 네모 방 셋에서 설계 63일째 먹선·채색 한국 액션으로 자란 실제 기록.</span><span data-lang="en">Real progression from 3 prototype rectangles on Oct 11 to hand-inked combat (Day 63 since design).</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title"><span data-lang="ko">탈춤의 네 가지 핵심 재미</span><span data-lang="en">Core Features</span></h2>
+    <p class="sec-sub"><span data-lang="ko">판마다 탈 둘과 봇짐 아홉 칸을 새로 엮어 전혀 다른 싸움새를 만듭니다.</span><span data-lang="en">Every run combines two swappable masks with a 9-slot relic bag for fresh synergies.</span></p>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="num">01 · MASKS</div>
+        <h3><span data-lang="ko">19종 한국 전통 탈 &amp; 바꿈 기술</span><span data-lang="en">19 Traditional Masks &amp; Swap Skills</span></h3>
+        <p><span data-lang="ko">탈 둘을 차고 전투 중 즉시 바꿔 쓰며, 9쌍의 전용 짝 기술과 전설 합체까지 이어집니다.</span><span data-lang="en">Carry two masks, swap mid-combo to trigger burst skills, and unlock 9 paired synergies.</span></p>
+      </div>
+      <div class="feat">
+        <div class="num">02 · RELICS</div>
+        <h3><span data-lang="ko">아홉 칸 가방 · 봇짐 조합</span><span data-lang="en">9-Slot Bag &amp; Relic Merging</span></h3>
+        <p><span data-lang="ko">평타·구르기·뛰기·바꿈 등 손짓마다 걸리는 수십 가지 봇짐을 모으고 합쳐 새 무기를 빚습니다.</span><span data-lang="en">Stack triggers on attacks, dodges, jumps, and swaps — or merge bundles into stronger forms.</span></p>
+      </div>
+      <div class="feat">
+        <div class="num">03 · PERCUSSION</div>
+        <h3><span data-lang="ko">16종 풍물 악기 · 장단 폭주</span><span data-lang="en">16 Folk Instruments</span></h3>
+        <p><span data-lang="ko">꽹과리·북·장구·징 같은 전통 악기를 울려 전장의 흐름을 단숨에 뒤집습니다.</span><span data-lang="en">Strike traditional Korean percussion mid-battle to unleash arena-wide active powers.</span></p>
+      </div>
+      <div class="feat">
+        <div class="num">04 · WORLD</div>
+        <h3><span data-lang="ko">다섯 마당 109개 방 설화 세계</span><span data-lang="en">5 Korean Folklore Stages</span></h3>
+        <p><span data-lang="ko">바람재·부처골·기와골·읍성·큰당산까지 한·영 완전 지원으로 펼쳐지는 한국 요괴전.</span><span data-lang="en">Battle through five folkloric realms with full Korean &amp; English localization and codex.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="devlog" class="section">
+    <h2 class="sec-title"><span data-lang="ko">매일 저녁 7시 · 유튜브 개발일지 「AI와 만드는 탈춤」</span><span data-lang="en">Daily Devlog on YouTube</span></h2>
+    <p class="sec-sub"><span data-lang="ko">실패와 수정 과정까지 숨기지 않고 실제 게임 화면으로 기록합니다.</span><span data-lang="en">Transparent daily devlogs showing real failures, pivots, and live builds.</span></p>
+    <div class="devlog-grid">
+      <div class="devlog-card">
+        <div>
+          <span class="pill"><span data-lang="ko">1화 공개 중 · EP 01</span><span data-lang="en">NOW LIVE · EP 01</span></span>
+          <h3><span data-lang="ko">탈을 바꿔 쓰는 액션 게임 「탈춤」 첫 공개</span><span data-lang="en">EP 01 — First Look at TALCHUM</span></h3>
+          <p><span data-lang="ko">파란 네모 방 첫날부터 탈 19종·마당 5개·봇짐 조합 비교까지 첫 소개 편.</span><span data-lang="en">From prototype boxes to 19 masks, 5 stages, and relic build comparisons.</span></p>
+        </div>
+        <a class="btn btn-ghost" href="https://youtu.be/lVAU1znm7CU" target="_blank" rel="noopener"><span data-lang="ko">1화 바로 보기</span><span data-lang="en">Watch EP 01</span></a>
+      </div>
+      <div class="devlog-card">
+        <div>
+          <span class="pill"><span data-lang="ko">2화 · 12월 7일 저녁 7시 공개</span><span data-lang="en">EP 02 · Premiering Dec 7, 19:00 KST</span></span>
+          <h3><span data-lang="ko">AI 혼자 게임 엔진부터 짜면 액션 게임이 나올까?</span><span data-lang="en">EP 02 — 19 Days Building a Custom Engine vs Godot</span></h3>
+          <p><span data-lang="ko">19일 자체 엔진 실패에서 후보 13개 비교 후 고닷으로 갈아탄 실제 기록.</span><span data-lang="en">Why we scrapped our 19-day custom AI engine and switched to Godot.</span></p>
+        </div>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@gonggamgames" target="_blank" rel="noopener"><span data-lang="ko">채널 「공감」에서 보기</span><span data-lang="en">Open Channel</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="presskit" class="section">
+    <h2 class="sec-title"><span data-lang="ko">온라인 프레스킷 (Press Kit)</span><span data-lang="en">Press Kit &amp; Fact Sheet</span></h2>
+    <p class="sec-sub"><span data-lang="ko">언론·크리에이터·커뮤니티 소개에 아래 공식 로고·키아트·최신 스크린샷을 자유롭게 쓰실 수 있습니다.</span><span data-lang="en">Press, streamers, and creators are welcome to use all logos, key art, GIFs, and screenshots below.</span></p>
+    <div class="press-box">
+      <div class="fact-grid">
+        <div class="fact"><div class="k">TITLE</div><div class="v">탈춤 (TALCHUM)</div></div>
+        <div class="fact"><div class="k">DEVELOPER</div><div class="v">공감 (Gonggam)</div></div>
+        <div class="fact"><div class="k">GENRE</div><div class="v">2D Action Roguelite</div></div>
+        <div class="fact"><div class="k">PLATFORMS</div><div class="v">Steam PC (Win/Mac) · Android</div></div>
+        <div class="fact"><div class="k">LANGUAGES</div><div class="v">한국어 · English</div></div>
+        <div class="fact"><div class="k">STATUS</div><div class="v">In Development · Demo Planned</div></div>
+        <div class="fact"><div class="k">ENGINE</div><div class="v">Godot 4 (Customized)</div></div>
+        <div class="fact"><div class="k">CONTACT</div><div class="v"><a href="mailto:gonggamstudiogroup@gmail.com">gonggamstudiogroup@gmail.com</a></div></div>
+      </div>
+
+      <div class="dl-row">
+        <a class="dl-chip" href="press/talchum_logo_ko.png" download><span data-lang="ko">한글 로고 PNG</span><span data-lang="en">Korean Logo PNG</span></a>
+        <a class="dl-chip" href="press/talchum_logo_en.png" download><span data-lang="ko">영문 로고 PNG</span><span data-lang="en">English Logo PNG</span></a>
+        <a class="dl-chip" href="press/talchum_keyart_ko.jpg" download><span data-lang="ko">키아트 (KR) JPG</span><span data-lang="en">Key Art (KR) JPG</span></a>
+        <a class="dl-chip" href="press/talchum_keyart_en.jpg" download><span data-lang="ko">키아트 (EN) JPG</span><span data-lang="en">Key Art (EN) JPG</span></a>
+        <a class="dl-chip" href="assets/gif_combat_wind.gif" download><span data-lang="ko">전투 GIF ①</span><span data-lang="en">Combat GIF 1</span></a>
+        <a class="dl-chip" href="assets/gif_combat_light.gif" download><span data-lang="ko">전투 GIF ②</span><span data-lang="en">Combat GIF 2</span></a>
+      </div>
+
+      <div class="shot-grid">
+        <a href="press/shot_01_stage2_wind.jpg" target="_blank" rel="noopener"><img src="press/shot_01_stage2_wind.jpg" alt="탈춤 2마당 전투 스크린샷 1"></a>
+        <a href="press/shot_02_stage2_action.jpg" target="_blank" rel="noopener"><img src="press/shot_02_stage2_action.jpg" alt="탈춤 2마당 전투 스크린샷 2"></a>
+        <a href="press/shot_03_stage3_light.jpg" target="_blank" rel="noopener"><img src="press/shot_03_stage3_light.jpg" alt="탈춤 3마당 기와골 전투 스크린샷 3"></a>
+        <a href="press/shot_04_stage3_night.jpg" target="_blank" rel="noopener"><img src="press/shot_04_stage3_night.jpg" alt="탈춤 3마당 기와골 달밤 스크린샷 4"></a>
+      </div>
+
+      <div class="notice">
+        <span data-lang="ko"><strong>AI 사용 투명 고지:</strong> 「탈춤」은 1인 개발자가 AI 에이전트·생성 도구와 함께 코드·그림·소리 일부를 제작하고 검수하며 만들고 있습니다. 스팀 및 유튜브 정책에 따라 모든 AI 사용 내역을 투명하게 공개합니다.</span>
+        <span data-lang="en"><strong>AI Disclosure:</strong> TALCHUM is developed by a solo developer working with AI agents and generative tools for parts of its art, audio, and code, with human direction and review throughout. All AI usage is transparently disclosed in accordance with Steam and YouTube policies.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 <span data-lang="ko">공감</span><span data-lang="en">Gonggam</span>. All rights reserved. · <a href="https://midkch.github.io/game-privacy/talchum/" target="_blank" rel="noopener"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy Policy</span></a> · <a href="https://www.youtube.com/@gonggamgames" target="_blank" rel="noopener">YouTube @gonggamgames</a></div>
+</footer>
+
+<script>
+(function() {
+  const btn = document.getElementById('langToggle');
+  const qs = new URLSearchParams(location.search);
+  let lang = qs.get('lang') === 'en' ? 'en' : 'ko';
+  const utm = ['utm_source', 'utm_medium', 'utm_campaign'].filter(k => qs.get(k));
+  if (utm.length) {
+    try { localStorage.setItem('talchum_last_utm', utm.map(k => k + '=' + qs.get(k)).join('&')); } catch (e) {}
+    document.querySelectorAll('a[href^="https://www.youtube.com"], a[href^="https://youtu.be"]').forEach(a => {
+      const u = new URL(a.href);
+      utm.forEach(k => { if (!u.searchParams.has(k)) u.searchParams.set(k, qs.get(k)); });
+      a.href = u.toString();
+    });
+  }
+  function apply() {
+    document.body.classList.toggle('en', lang === 'en');
+    document.documentElement.lang = lang;
+    document.title = lang === 'en'
+      ? 'TALCHUM — Korean Mask-Dance 2D Action Roguelite | Gonggam'
+      : '탈춤 (TALCHUM) — 한국 전통 탈 액션 로그라이크 | 공감';
+    btn.textContent = lang === 'en' ? '한국어' : 'English';
+  }
+  btn.addEventListener('click', function() {
+    lang = lang === 'en' ? 'ko' : 'en';
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
